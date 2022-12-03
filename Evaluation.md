@@ -36,6 +36,8 @@ Then, evaluate your predictions against the test ground truth using
 python -m tools.evaluation_api -k {API_KEY} -i prediction.json
 ```
 
+_Hint_: We are currently working on deploying our evaluation server. If you want to evaluate your prediction before the server is online, please upload your zipped prediction.json to Google drive and send the link to fabian.herzog@tum.de.
+
 The `evaluation_api` will send evaluation requests to our API for each scene separately, and then aggregate your results.
 
 Note: API keys have a standard quota of 1000 scene evaluations. This quota is only set to avoid traffic spikes. If you run out of quota, please write an email (fabian.herzog@tum.de).
