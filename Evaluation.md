@@ -1,9 +1,45 @@
 # Local Evaluation
 
+You can locally evaluate on the train split (or any subset of the train split). Please store your multi-camera tracking predictions in MOTChallenge format for each camera separately. Then, use the `mot_to_json` script to combine the results. For example, to prepare evaluation on the entire train split with predictions saved as "prediction.txt" in each of the camera directories, call
+
+```bash
+python -m tools.mot_to_json -d {SYNTHEHICLE_DATA} -c splits/train.txt -o prediction.json -p prediction.txt
+```
+
+to produce an evaluation-ready output `prediction.json`. Use the same script to generate the ground truth json by calling 
+
+```bash
+python -m tools.mot_to_json -d {SYNTHEHICLE_DATA} -c splits/train.txt -o ground_truth.json
+```
+
+Use the `evaluate_json` script to compare your predictions against ground truth:
+
+```bash
+python -m tools.evaluate_json -p prediction.json -g ground_truth.json
+```
+
+Hint: Calling `evaluate_json` with `ground_truth.json` as both prediction (`-p`) and ground truth (`-g`) parameter should yield an IDF1 of `1.0`.
+
 # Evaluation Server
 
-To evaluate on the test split, you have to request an API key. The API key is completely free and allows you to send your predictions to our evaluation server. This ensures that we can keep the test split ground truth secret. To obtain an API key and further instructions, please contact us via email (fabian.herzog@tum.de). If you are not familiar with APIs you can open a GitHub issue and attach your predictions - we will evaluate them for you
+To evaluate on the test split, you have to request an API key. The API key is completely free and allows you to send your predictions to our evaluation server. This ensures that we can keep the test split ground truth secret. To obtain an API key and further instructions, please contact us via email (fabian.herzog@tum.de).
+
+Convert your test predictions to json (see Local Evaluation):
+
+```bash
+python -m tools.mot_to_json -d {SYNTHEHICLE_DATA} -o prediction.json -p prediction.txt
+```
+
+Then, evaluate your predictions against the test ground truth using
+
+```bash
+python -m tools.evaluation_api -k {API_KEY} -i prediction.json
+```
+
+The `evaluation_api` will send evaluation requests to our API for each scene separately, and then aggregate your results.
+
+Note: API keys have a standard quota of 1000 scene evaluations. This quota is only set to avoid traffic spikes. If you run out of quota, please write an email (fabian.herzog@tum.de).
 
 # Evaluation Protocol
 
-For evaluating synthehicle, the predictions are compared against the ground truth annotations using `py-motmetrics`. We follow the usual practice (cf., DukeMTMC, AICityChallenge) and concatenate single-camera predictions and ground truths while keeping the frame numbers unique (i.e., the first frame number of camera 2 will be the maximum frame number of camera 1 plus 1).
+For evaluating synthehicle, the predictions are compared against the ground truth annotations using `py-motmetrics`. We follow the usual practice (cf., DukeMTMC, AICityChallenge) and concatenate single-camera predictions and ground truths while keeping the frame numbers unique (i.e., the first frame number of camera 2 will be the maximum frame number of camera 1 plus 1). Currently, we focus on vehicle tracking only - please remove all other classes from your predictions before evaluation.
