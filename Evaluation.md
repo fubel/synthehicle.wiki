@@ -1,4 +1,6 @@
-# Local Evaluation
+# Multi-Vehicle Multi-Camera Tracking
+
+## Local Evaluation
 
 You can locally evaluate on the train split (or any subset of the train split). Please store your multi-camera tracking predictions in MOTChallenge format for each camera separately. Then, use the `mot_to_json` script to combine the results. For example, to prepare evaluation on the entire train split with predictions saved as "prediction.txt" in each of the camera directories, call
 
@@ -20,7 +22,7 @@ python -m tools.evaluate_json -p prediction.json -g ground_truth.json
 
 Hint: Calling `evaluate_json` with `ground_truth.json` as both prediction (`-p`) and ground truth (`-g`) parameter should yield an IDF1 of `1.0`.
 
-# Evaluation Server
+## Evaluation Server
 
 To evaluate on the test split, you have to request an API key. The API key is completely free and allows you to send your predictions to our evaluation server. This ensures that we can keep the test split ground truth secret. To obtain an API key and further instructions, please contact us via email (fabian.herzog@tum.de).
 
@@ -42,6 +44,10 @@ The `evaluation_api` will send evaluation requests to our API for each scene sep
 
 Note: API keys have a standard quota of 1000 scene evaluations. This quota is only set to avoid traffic spikes. If you run out of quota, please write an email (fabian.herzog@tum.de).
 
-# Evaluation Protocol
+## Evaluation Protocol
 
 For evaluating synthehicle, the predictions are compared against the ground truth annotations using `py-motmetrics`. We follow the usual practice (cf., DukeMTMC, AICityChallenge) and concatenate single-camera predictions and ground truths while keeping the frame numbers unique (i.e., the first frame number of camera 2 will be the maximum frame number of camera 1 plus 1). Currently, we focus on vehicle tracking only - please remove all other classes from your predictions before evaluation.
+
+# Other Tasks
+
+We will soon offer public evaluation for vehicle re-identification on Synthehicle and some other tasks.
