@@ -32,17 +32,27 @@ Convert your test predictions to json (see Local Evaluation):
 python -m tools.mot_to_json -d {SYNTHEHICLE_DATA} -o prediction.json -p prediction.txt
 ```
 
+Compress your predictions using zip:
+
+```bash
+zip prediction.zip prediction.json
+```
+
 Then, evaluate your predictions against the test ground truth using
 
 ```bash
-python -m tools.evaluation_api -k {API_KEY} -i prediction.json
+python -m tools.evaluation_api -s {API_SERVER} -a {AUTH_TOKEN} -p prediction.zip
 ```
 
-_Hint_: We are currently working on deploying our evaluation server. If you want to evaluate your prediction before the server is online, please upload your zipped prediction.json to Google drive and send the link to fabian.herzog@tum.de.
+If the server is online the API will return an experiment token, which can be used to obtain the results once they are ready:
 
-The `evaluation_api` will send evaluation requests to our API for each scene separately, and then aggregate your results.
+```bash
+python -m tools.evaluation_api -s {API_SERVER} -t {EXP_TOKEN}
+```
 
-Note: API keys have a standard quota of 1000 scene evaluations. This quota is only set to avoid traffic spikes. If you run out of quota, please write an email (fabian.herzog@tum.de).
+Optionally, you can add `-o results.json` to store the results. If something goes wrong (error in zip, json, or similar), the script should also return the error message. Note that result computation takes 5-10 minutes on average.
+
+To obtain an auth key and the server url, please contact us.
 
 ## Evaluation Protocol
 
