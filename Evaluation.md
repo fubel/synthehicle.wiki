@@ -58,6 +58,18 @@ To obtain an auth key and the server url, please contact us.
 
 For evaluating synthehicle, the predictions are compared against the ground truth annotations using `py-motmetrics`. We follow the usual practice (cf., DukeMTMC, AICityChallenge) and concatenate single-camera predictions and ground truths while keeping the frame numbers unique (i.e., the first frame number of camera 2 will be the maximum frame number of camera 1 plus 1). Currently, we focus on vehicle tracking only - please remove all other classes from your predictions before evaluation.
 
+## Entering the Leaderboard
+
+To enter the leaderboard, your submission needs to be verified. To verify your submission, please provide the following information (the examples given in brackets are to be adjusted):
+
+```
+Experiment Token: [9afe788f-3040-4a70-9008-38ed4cbdd92d]
+Team / Institution: [MMK, TU Munich]
+Algorithm Name: [My Awesome Tracker]
+```
+
+either by opening an issue, or writing an email.
+
 # Other Tasks
 
 We will soon offer public evaluation for vehicle re-identification on Synthehicle and some other tasks.
