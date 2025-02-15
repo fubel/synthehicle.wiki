@@ -16,6 +16,10 @@ Mirror
 
     https://drive.google.com/file/d/1JkI1mhcQUmeQ6pudsvk7ADG0IEF3SVsv/view?usp=sharing
 
+**Ground truth:** The ground truth for the 2D MTMC tasks is available here
+
+    https://drive.google.com/file/d/1OTuPwZFq9BN7mbfovJ0XRwFJyXU_WxwA/view?usp=share_link
+
 ## Segmentations
 
 Includes ground truth instance and semantic segmentations (1920x1080) for training scenes.
